@@ -19,6 +19,14 @@ export const captions = [
   { from: 31.5, to: 37, text: "Two windows before lunch, and he never woke up early." },
 ] as const;
 
+/** A quieter line under the caption around the 3:07 moment. The film lines the
+ *  reset up with the ping for clarity, but the workflow only checks hourly. */
+export const timingNote = {
+  from: 10.4,
+  to: 17.4,
+  text: "It checks every hour, so a new window starts within the hour after the last one ends.",
+} as const;
+
 const clamp01 = (x: number) => Math.min(1, Math.max(0, x));
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 export const ease = (x: number) => {

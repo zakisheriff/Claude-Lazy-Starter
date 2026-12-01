@@ -167,8 +167,8 @@ export function HowItWorks() {
         <p>
           <strong>A night, hour by hour.</strong> The workflow runs at seven
           minutes past every hour. If a window is already running, the Hi just
-          uses a sliver of it and nothing resets. If your window has ended, it
-          starts the next one.
+          uses a sliver of it and nothing resets. If your window has ended, the
+          next run starts a new one within the hour.
         </p>
       </Prose>
 

@@ -10,7 +10,9 @@ and into your working day. A five hour usage window only starts once you send a
 message, so a window that refreshes overnight is wasted if nothing starts it.
 
 The product is `.github/workflows/lazy-start.yml`: every hour it sends a tiny
-"Hi" through Claude Code (`claude -p "Hi" --model haiku`) using the
+"Hi" through Claude Code (`claude -p "Hi" --model haiku` with the minimal
+`--system-prompt "Reply with one word."`, which replaces the large default
+prompt so each ping costs as little as possible) using the
 `CLAUDE_CODE_OAUTH_TOKEN` secret from `claude setup-token`. Claude Pro and Max
 share one window across claude.ai and Claude Code, so that starts the window
 everywhere, even while the laptop sleeps.
@@ -40,6 +42,10 @@ The source repository is private; the site never links to it.
 ## Current features
 
 - Hero: horizon artwork with the title baked in, centered numbered contents.
+- Timing honesty: the workflow runs at minute 7 of every hour and does not
+  detect the reset, so a new window starts within about an hour of the last
+  one ending. Copy says "within an hour", never instant. The film shows a
+  `timingNote` chip under the caption around the 3:07 moment saying so.
 - Film: limit at 11 pm, sleep, the Claude bot sends Hi at 3:07 am (+5 hours),
   sunrise, wake and stretch, work to 90 percent usage, reset to 0 percent at
   8:07 am (+5 hours, celebration). Wide and over the shoulder cameras.
@@ -71,6 +77,7 @@ The source repository is private; the site never links to it.
   emojis. Inputs are 16px.
 - Server components by default; client components only where required.
 - Respect reduced motion everywhere; keep animation subtle outside the film.
-- After every completed change, update `agent.md` and `claude.md`, then commit
-  with a conventional message and no co author or Claude trailer. Then push
+- Must follow after every completed change: update `agent.md` and `claude.md`,
+  commit with a conventional message (`feat:`, `fix:`, `style:`, `refactor:`,
+  `docs:`, `chore:`) and no co author or Claude trailer of any kind, then push
   to GitHub right away. The repository is public under the MIT license.

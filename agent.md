@@ -17,8 +17,15 @@ website. The source repository is private, so the site never links to it.
 ## Architecture
 
 - `.github/workflows/lazy-start.yml` is the product. Hourly cron, installs
-  Claude Code, runs `claude -p "Hi" --model haiku` with the
+  Claude Code, runs `claude -p "Hi" --model haiku --system-prompt "Reply with
+  one word." --tools "" --no-session-persistence --output-format json` with the
   `CLAUDE_CODE_OAUTH_TOKEN` secret, treats a still exhausted limit as success.
+  `--system-prompt` replaces Claude Code's large default prompt (unlike
+  `--append-system-prompt`), which is most of each ping's cost.
+  It runs at minute 7 of every hour and does not detect the reset, so a new
+  window starts with the first run after the old one ends: within about an
+  hour, later if GitHub runs the job late. Site copy must say "within an hour"
+  and never claim the reset is instant.
 - Next.js App Router with TypeScript and Tailwind CSS v4, one static page.
 - `components/home`: the article sections (`Hero`, `Introduction`,
   `HowItWorks`, `SetItUp`, `Faq`, `Cta`) plus `Article.tsx` primitives and
@@ -34,7 +41,10 @@ website. The source repository is private, so the site never links to it.
   - `WorkflowFilm.tsx` builds the three.js scene lazily on the client and
     drives the HTML overlays (clock, hours unlocked, +5 hours pop, caption,
     usage bar, play and scrub controls). Pauses offscreen; under reduced
-    motion it starts paused on a still frame.
+    motion it starts paused on a still frame. `timingNote` in `story.ts` is a
+    quieter chip under the caption from the 3:07 Hi until the window starts,
+    saying the workflow checks hourly, because the film lines the reset up
+    neatly with the ping.
 - Liquid Glass: `@zakisheriff/liquid-glass`, stylesheet imported in
   `app/layout.tsx`. `Button` wraps `GlassButton` (primary filled clay, secondary
   glass, ghost clear, danger destructive). The film's play button and scrub bar
@@ -100,6 +110,7 @@ website. The source repository is private, so the site never links to it.
 - Keep server components the default. Reach for a client component only when
   needed.
 - Respect reduced motion in every animation.
-- After every completed change, update `agent.md` and `claude.md`, then commit
-  with a conventional message (`feat`, `fix`, `style`, `refactor`, `docs`) and
-  no co author trailer, then push to GitHub right away.
+- Must follow after every completed change: update `agent.md` and `claude.md`,
+  commit with a conventional message (`feat:`, `fix:`, `style:`, `refactor:`,
+  `docs:`, `chore:`) and no co author or Claude trailer of any kind, then push
+  to GitHub right away.

@@ -4,6 +4,8 @@
 # your subscription. Claude Pro and Max share one five hour window across
 # claude.ai and Claude Code, so if the window has ended this starts a fresh one,
 # and if a window is already running the ping simply uses a sliver of it.
+# The ping uses a minimal system prompt in place of Claude Code's default one,
+# so each run costs as little as possible.
 #
 # Setup, once:
 #   1. On your computer run: claude setup-token
@@ -52,7 +54,8 @@ jobs:
           LAZY_MODEL: ${{ vars.LAZY_MODEL || 'haiku' }}
         run: |
           set +e
-          out=$(claude -p "$LAZY_MESSAGE" --model "$LAZY_MODEL" --tools "" \
+          out=$(claude -p "$LAZY_MESSAGE" --model "$LAZY_MODEL" \
+            --system-prompt "Reply with one word." --tools "" \
             --no-session-persistence --output-format json 2>&1)
           code=$?
           echo "$out" | head -c 2000

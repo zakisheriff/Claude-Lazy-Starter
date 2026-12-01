@@ -13,6 +13,7 @@ import {
   botStomp,
   botTravel,
   captions,
+  timingNote,
   celebrate,
   clockHours,
   daylight,
@@ -40,6 +41,7 @@ type Three = typeof THREE_NS;
 export function WorkflowFilm() {
   const mountRef = useRef<HTMLDivElement>(null);
   const captionRef = useRef<HTMLParagraphElement>(null);
+  const noteRef = useRef<HTMLParagraphElement>(null);
   const clockRef = useRef<HTMLSpanElement>(null);
   const unlockedRef = useRef<HTMLSpanElement>(null);
   const popRef = useRef<HTMLDivElement>(null);
@@ -120,6 +122,10 @@ export function WorkflowFilm() {
       const cap = captions.find((c) => t >= c.from && t < c.to) ?? captions[0];
       if (captionRef.current && captionRef.current.textContent !== cap.text) {
         captionRef.current.textContent = cap.text;
+      }
+      if (noteRef.current) {
+        const show = t >= timingNote.from && t < timingNote.to ? "1" : "0";
+        if (noteRef.current.style.opacity !== show) noteRef.current.style.opacity = show;
       }
       if (clockRef.current) clockRef.current.textContent = formatClock(clockHours(t));
       if (unlockedRef.current) {
@@ -221,13 +227,22 @@ export function WorkflowFilm() {
           <p ref={popSubRef} className="mt-2 text-[13px] text-[#f2ede4] sm:text-[15px]" />
         </div>
 
-        <p
-          ref={captionRef}
-          aria-live="polite"
-          className="pointer-events-none absolute right-6 bottom-[96px] left-6 text-center text-[17px] font-medium text-balance [text-shadow:0_1px_12px_rgba(0,0,0,0.75)] sm:bottom-[104px] sm:text-[22px]"
-        >
-          {captions[0].text}
-        </p>
+        <div className="pointer-events-none absolute right-6 bottom-[84px] left-6 text-center sm:bottom-[96px]">
+          <p
+            ref={captionRef}
+            aria-live="polite"
+            className="text-[17px] font-medium text-balance [text-shadow:0_1px_12px_rgba(0,0,0,0.75)] sm:text-[22px]"
+          >
+            {captions[0].text}
+          </p>
+          <p
+            ref={noteRef}
+            style={{ opacity: 0 }}
+            className="mx-auto mt-2 w-fit max-w-[560px] rounded-[6px] bg-black/45 px-3 py-1.5 text-[13px] text-balance text-[#e8e6dc] backdrop-blur-sm transition-opacity duration-700 motion-reduce:transition-none sm:text-[15px]"
+          >
+            {timingNote.text}
+          </p>
+        </div>
 
         <div className="pointer-events-none absolute right-4 bottom-4 left-4 sm:right-6 sm:bottom-6 sm:left-6">
           <div className="mb-1.5 flex items-baseline justify-between gap-3 text-[12px] text-[#d1cfc5] sm:text-[13px]">
