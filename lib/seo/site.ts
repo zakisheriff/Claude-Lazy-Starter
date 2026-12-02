@@ -17,6 +17,8 @@ export const site = {
   summary:
     "Claude Lazy Starter is a free GitHub Actions workflow by The Atom that sends a single Hi through Claude Code once an hour. Because Claude Pro and Max usage windows only start when you send a message, this starts a new five hour window soon after the last one ends, even overnight, so unused hours move from your sleep into your working day.",
   locale: "en_US",
+  /** The public source repository (MIT). */
+  repo: "https://github.com/zakisheriff/Claude-Lazy-Starter",
   builder: {
     name: "The Atom",
     url: "https://theatom.lk",

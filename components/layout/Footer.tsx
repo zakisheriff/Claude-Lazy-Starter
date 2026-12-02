@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { site } from "@/lib/seo/site";
+import { GitHubButton } from "@/components/ui/GitHubButton";
 
 const columns = [
   {
@@ -14,6 +15,7 @@ const columns = [
   {
     title: "Resources",
     links: [
+      { label: "Source on GitHub", href: site.repo },
       { label: "Claude Code", href: "https://docs.claude.com/en/docs/claude-code/overview" },
       { label: "Claude plans", href: "https://claude.com/pricing" },
       { label: "GitHub Actions", href: "https://docs.github.com/en/actions" },
@@ -62,7 +64,11 @@ export function Footer() {
         ))}
       </div>
 
-      <div className="mt-auto flex w-full justify-center overflow-hidden px-4 pt-24">
+      <div data-theme="dark" className="mt-auto flex justify-center px-6 pt-24">
+        <GitHubButton label="Open source on GitHub" />
+      </div>
+
+      <div className="flex w-full justify-center overflow-hidden px-4 pt-12">
         <p
           aria-hidden
           className="font-serif text-[clamp(38px,10vw,156px)] leading-none tracking-[-0.03em] whitespace-nowrap text-on-night"

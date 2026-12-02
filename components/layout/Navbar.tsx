@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { site } from "@/lib/seo/site";
 import { cn } from "@/lib/utils/cn";
 import { Button } from "@/components/ui/Button";
+import { GitHubButton } from "@/components/ui/GitHubButton";
 import { MobileMenu } from "./MobileMenu";
 
 /**
@@ -79,6 +80,12 @@ export function Navbar() {
                 );
               })}
             </nav>
+            <div className="flex items-center gap-3">
+            <GitHubButton
+              iconOnly
+              variant={dark ? "secondary" : "ghost"}
+              data-theme={dark ? "dark" : undefined}
+            />
             <Button
               href="/#set-it-up"
               variant={dark ? "secondary" : "primary"}
@@ -86,6 +93,7 @@ export function Navbar() {
             >
               Set it up
             </Button>
+            </div>
           </div>
 
           <button

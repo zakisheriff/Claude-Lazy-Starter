@@ -21,7 +21,8 @@ The website is a single static landing page. It explains the idea with an
 animated film and gives the visitor one prompt to paste into Claude Code, which
 creates their private repository, adds the workflow, has them save the token
 themselves, and runs it once. There is no backend, dashboard, or settings page.
-The source repository is private; the site never links to it.
+The source repository is public (MIT) at `site.repo` in `lib/seo/site.ts`, and
+the site links to it with Liquid Glass GitHub buttons.
 
 ## Architecture information
 
@@ -36,7 +37,10 @@ The source repository is private; the site never links to it.
   build time and embeds it in the setup prompt.
 - `components/home/film`: `story.ts` (pure script in the film clock),
   `screen.ts` (laptop screen canvas), `WorkflowFilm.tsx` (scene and overlays).
-- `components/ui`: `Button`, `CodeBlock`, `WindowTimeline`.
+- `components/ui`: `Button`, `GitHubButton` (glass link to the repo, optional
+  icon only circle), `CodeBlock`, `WindowTimeline`.
+- GitHub buttons: navbar (icon only), hero (under the contents), mobile menu
+  (above Set it up), closing call to action, footer (link and glass button).
 - `lib/seo`: site config and JSON-LD builders.
 
 ## Current features

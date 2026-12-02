@@ -1,5 +1,6 @@
 import Reveal from "@/components/motion/Reveal";
 import { Button } from "@/components/ui/Button";
+import { GitHubButton } from "@/components/ui/GitHubButton";
 
 export function Cta() {
   return (
@@ -19,6 +20,7 @@ export function Cta() {
           <Button href="/#how-it-works" size="lg" variant="secondary">
             Watch how it works
           </Button>
+          <GitHubButton size="lg" variant="ghost" />
         </div>
       </Reveal>
     </section>

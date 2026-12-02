@@ -13,12 +13,13 @@ export function GET() {
 > ${site.summary}
 
 Built by ${site.builder.name} (${site.builder.url}). An independent project, not affiliated with Anthropic.
+Open source under the MIT license: ${site.repo}
 
 ## How it works
 
 - A Claude Pro or Max usage window lasts five hours and only starts when you send your first message.
 - Claude Lazy Starter is a GitHub Actions workflow that runs once an hour.
-- Each run installs Claude Code and sends one short message ("Hi") on Haiku, the smallest model, using the CLAUDE_CODE_OAUTH_TOKEN secret created with claude setup-token.
+- Each run installs Claude Code and sends one short message ("Hi") on Haiku, the smallest model, with a one line system prompt so it costs as little as possible, using the CLAUDE_CODE_OAUTH_TOKEN secret created with claude setup-token.
 - Claude Pro and Max share one usage window across claude.ai and Claude Code, so that message starts the window everywhere.
 - If the window has ended, a new one starts within the hour, even overnight. If a window is running, the message uses a sliver of it and nothing resets.
 - Result: you wake up to time already waiting, and a fresh five hour window opens right after it.
@@ -40,6 +41,7 @@ ${faq.map((f) => `### ${f.question}\n\n${f.answer}`).join("\n\n")}
 
 - Website: ${site.url}
 - Setup: ${site.url}/#set-it-up
+- Source: ${site.repo}
 - Built by: ${site.builder.url}
 `;
   return new Response(body, {

@@ -1,5 +1,6 @@
 import { getImageProps } from "next/image";
 import Reveal from "@/components/motion/Reveal";
+import { GitHubButton } from "@/components/ui/GitHubButton";
 import { sections } from "./sections";
 
 /**
@@ -53,6 +54,9 @@ export function Hero() {
             </li>
           ))}
         </ol>
+        <div data-theme="dark" className="mt-10 flex justify-center">
+          <GitHubButton />
+        </div>
       </Reveal>
     </section>
   );

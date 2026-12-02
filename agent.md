@@ -12,7 +12,8 @@ The website is a single landing page that explains the idea and hands the
 visitor one prompt to paste into Claude Code, which sets everything up.
 
 There is no backend, dashboard, or settings page: nobody runs this from the
-website. The source repository is private, so the site never links to it.
+website. The source repository is public under MIT (`site.repo` in
+`lib/seo/site.ts`) and the site links to it through `GitHubButton`.
 
 ## Architecture
 
@@ -50,6 +51,13 @@ website. The source repository is private, so the site never links to it.
   glass, ghost clear, danger destructive). The film's play button and scrub bar
   are `GlassButton` and `GlassSlider`; `FilmScrub` keeps its own value so the
   film clock moves it each frame without rendering the whole film.
+- `components/ui/GitHubButton.tsx`: a Liquid Glass link to the repository with
+  the GitHub mark, new tab, `iconOnly` for a labelled circle. Used in the navbar
+  (icon only, glass over the hero, clear after), the hero under the contents
+  (dark glass), the mobile menu above Set it up, the closing call to action
+  (clear), and the footer (a Resources link plus a dark glass button above the
+  wordmark). JSON-LD lists the repository in `sameAs` with the MIT license, and
+  `/llms.txt` links it.
 - `components/ui`: `Button`, `CodeBlock` (copy button, file and wrap modes),
   `WindowTimeline` (the 24 hour band).
 - `lib/seo`: site config and JSON-LD builders. `lib/utils`: helpers.

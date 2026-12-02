@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { Button } from "@/components/ui/Button";
+import { GitHubButton } from "@/components/ui/GitHubButton";
 import { gsap } from "gsap";
 import { site } from "@/lib/seo/site";
 import { prefersReducedMotion } from "@/lib/utils/motion";
@@ -137,8 +138,9 @@ export function MobileMenu({
       </nav>
       <div
         ref={footerRef}
-        className="border-t border-line px-8 py-8 text-[15px] text-ink-soft"
+        className="flex flex-col gap-3 border-t border-line px-8 py-8 text-[15px] text-ink-soft"
       >
+        <GitHubButton size="lg" className="w-full" onClick={onClose} />
         <Button
           href="/#set-it-up"
           onClick={onClose}

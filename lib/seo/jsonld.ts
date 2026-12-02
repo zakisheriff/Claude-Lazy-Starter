@@ -57,6 +57,8 @@ export function softwareApplicationLd() {
     author: { "@id": ids.org },
     publisher: { "@id": ids.org },
     image: `${site.url}/opengraph-image.jpg`,
+    sameAs: [site.repo],
+    license: "https://opensource.org/licenses/MIT",
     featureList: [
       "Starts a fresh five hour Claude usage window soon after the last one ends",
       "Runs every hour on GitHub Actions, so it works while your computer sleeps",
