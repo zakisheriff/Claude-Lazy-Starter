@@ -37,7 +37,7 @@ the site links to it with Liquid Glass GitHub buttons.
   build time and embeds it in the setup prompt.
 - `components/home/film`: `story.ts` (pure script in the film clock),
   `screen.ts` (laptop screen canvas), `WorkflowFilm.tsx` (scene and overlays).
-- `components/ui`: `Button`, `GitHubButton` (glass link to the repo, optional
+- `components/ui`: `Button`, `GitHubButton` ("Star on GitHub" glass link to the repo, optional
   icon only circle), `CodeBlock`, `WindowTimeline`.
 - GitHub buttons: navbar (icon only), hero (under the contents), mobile menu
   (above Set it up), closing call to action, footer (link and glass button).

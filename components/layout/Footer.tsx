@@ -65,7 +65,7 @@ export function Footer() {
       </div>
 
       <div data-theme="dark" className="mt-auto flex justify-center px-6 pt-24">
-        <GitHubButton label="Open source on GitHub" />
+        <GitHubButton />
       </div>
 
       <div className="flex w-full justify-center overflow-hidden px-4 pt-12">

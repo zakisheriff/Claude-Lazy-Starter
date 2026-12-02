@@ -51,8 +51,8 @@ website. The source repository is public under MIT (`site.repo` in
   glass, ghost clear, danger destructive). The film's play button and scrub bar
   are `GlassButton` and `GlassSlider`; `FilmScrub` keeps its own value so the
   film clock moves it each frame without rendering the whole film.
-- `components/ui/GitHubButton.tsx`: a Liquid Glass link to the repository with
-  the GitHub mark, new tab, `iconOnly` for a labelled circle. Used in the navbar
+- `components/ui/GitHubButton.tsx`: a Liquid Glass "Star on GitHub" link to the
+  repository with the GitHub mark, new tab, `iconOnly` for a labelled circle. Used in the navbar
   (icon only, glass over the hero, clear after), the hero under the contents
   (dark glass), the mobile menu above Set it up, the closing call to action
   (clear), and the footer (a Resources link plus a dark glass button above the

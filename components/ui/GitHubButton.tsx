@@ -31,7 +31,7 @@ type GitHubButtonProps = Omit<
  */
 export function GitHubButton({
   iconOnly = false,
-  label = "View on GitHub",
+  label = "Star on GitHub",
   variant = "secondary",
   ...rest
 }: GitHubButtonProps) {
