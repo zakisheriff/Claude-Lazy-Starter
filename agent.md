@@ -104,8 +104,8 @@ website. The source repository is public under MIT (`site.repo` in
   (`#0a0807`) so overscroll never flashes paper; `body` paints the paper.
 - Short film: `components/home/ShortFilm.tsx` shows the 45 second vertical
   short (`public/lazy-starter-short.mp4`, 720p H.264 with faststart, about
-  4.6 MB, poster `lazy-starter-short-poster.jpg`) at the end of the
-  Introduction in a rounded phone shaped frame. Native controls, no autoplay
+  4.6 MB, poster `lazy-starter-short-poster.jpg`) right under the How it works
+  heading in a rounded phone shaped frame. Native controls, no autoplay
   (it has sound), `preload="none"`. Its burned in captions are part of the clip.
 - Never run `next build` while the dev server is running: both write `.next`
   and the dev server then fails with "Cannot find module". Stop it first, or

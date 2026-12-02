@@ -1,6 +1,5 @@
 import Reveal from "@/components/motion/Reveal";
 import { ArticleSection, Prose } from "./Article";
-import { ShortFilm } from "./ShortFilm";
 
 export function Introduction() {
   return (
@@ -47,8 +46,6 @@ export function Introduction() {
           your own repository as an encrypted secret.
         </p>
       </Prose>
-
-      <ShortFilm />
     </ArticleSection>
   );
 }

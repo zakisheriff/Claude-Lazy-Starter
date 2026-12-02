@@ -5,6 +5,7 @@ import {
 } from "@/components/ui/WindowTimeline";
 import { ArticleSection, Prose } from "./Article";
 import { WorkflowFilm } from "./film/WorkflowFilm";
+import { ShortFilm } from "./ShortFilm";
 
 const comparison = [
   {
@@ -52,7 +53,9 @@ const cell = "px-4 py-4 align-top md:px-5";
 export function HowItWorks() {
   return (
     <ArticleSection id="how-it-works" title="How it works">
-      <Prose className="mt-10">
+      <ShortFilm />
+
+      <Prose className="mt-16">
         <p>
           Take one ordinary night. You use up your window late in the evening,
           and it ends at 3:00 am while you sleep. On your own, the next window

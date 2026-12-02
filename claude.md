@@ -40,8 +40,8 @@ the site links to it with Liquid Glass GitHub buttons.
 - `components/home/FaqItem.tsx`: smooth accordion row, plus rotates to minus.
 - Navbar is transparent over every `data-dark-nav` ground (hero, footer) and
   during overscroll past either end; `html` is painted night for overscroll.
-- `components/home/ShortFilm.tsx`: the 45 second vertical short at the end of
-  the Introduction, native controls, no autoplay, loads only on play.
+- `components/home/ShortFilm.tsx`: the 45 second vertical short right under the How
+  it works heading, native controls, no autoplay, loads only on play.
 - Never run `next build` while the dev server runs; they share `.next`.
 - Radii are 12, 16 and 24px; panels use `--radius-lg`. The global border color
   sits in `@layer base` so border color utilities work.

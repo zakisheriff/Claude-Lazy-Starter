@@ -7,7 +7,7 @@ import Reveal from "@/components/motion/Reveal";
  */
 export function ShortFilm() {
   return (
-    <Reveal className="mx-auto mt-16 flex w-full max-w-[800px] flex-col items-center">
+    <Reveal className="mx-auto mt-10 flex w-full max-w-[800px] flex-col items-center">
       <figure className="w-full max-w-[340px]">
         <div className="overflow-hidden rounded-[32px] border border-line bg-night shadow-[0_24px_60px_rgba(20,20,19,0.18)]">
           <video
