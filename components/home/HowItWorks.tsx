@@ -55,15 +55,6 @@ export function HowItWorks() {
     <ArticleSection id="how-it-works" title="How it works">
       <ShortFilm />
 
-      <Prose className="mt-16">
-        <p>
-          Take one ordinary night. You use up your window late in the evening,
-          and it ends at 3:00 am while you sleep. On your own, the next window
-          waits for you to start it. With Lazy Starter, it is already running
-          by the time you wake up.
-        </p>
-      </Prose>
-
       <Reveal className="mx-auto mt-14 w-full max-w-[1104px]">
         <WorkflowFilm />
         <p className="mx-auto mt-4 max-w-[760px] text-center text-[15px] leading-relaxed text-ink-soft">
