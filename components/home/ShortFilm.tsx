@@ -22,7 +22,7 @@ export function ShortFilm({ className }: { className?: string }) {
         />
       </div>
       <figcaption className="mt-4 text-center text-[15px] leading-relaxed text-ink-soft">
-        The short, in 45 seconds.
+        The reel, in 45 seconds.
       </figcaption>
     </figure>
   );
