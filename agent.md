@@ -105,7 +105,9 @@ website. The source repository is public under MIT (`site.repo` in
 - Short film: `components/home/ShortFilm.tsx` shows the 45 second vertical
   short (`public/lazy-starter-short.mp4`, 720p H.264 with faststart, about
   4.6 MB, poster `lazy-starter-short-poster.jpg`) right under the How it works
-  heading in a rounded phone shaped frame. Native controls, no autoplay
+  heading in a rounded phone shaped frame, sharing one row with the workflow
+  film on wide screens (columns 283fr and 789fr so both come out about the same
+  height) and stacked above it on phones. Caption: "The short, in 45 seconds." Native controls, no autoplay
   (it has sound), `preload="none"`. Its burned in captions are part of the clip.
 - Never run `next build` while the dev server is running: both write `.next`
   and the dev server then fails with "Cannot find module". Stop it first, or

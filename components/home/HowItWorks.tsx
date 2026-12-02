@@ -53,14 +53,18 @@ const cell = "px-4 py-4 align-top md:px-5";
 export function HowItWorks() {
   return (
     <ArticleSection id="how-it-works" title="How it works">
-      <ShortFilm />
-
-      <Reveal className="mx-auto mt-14 w-full max-w-[1104px]">
-        <WorkflowFilm />
-        <p className="mx-auto mt-4 max-w-[760px] text-center text-[15px] leading-relaxed text-ink-soft">
-          One night with Lazy Starter, drawn in code. Drag the bar to scrub
-          through the hours.
-        </p>
+      {/* The short and the film share a row on wide screens. The column
+          split (283 to 789) gives the 9:16 short and the 16:9 film with its
+          control bar about the same height. Phones stack them. */}
+      <Reveal className="mx-auto mt-10 grid w-full max-w-[1104px] items-start gap-10 lg:grid-cols-[minmax(0,283fr)_minmax(0,789fr)] lg:gap-8">
+        <ShortFilm className="mx-auto max-w-[340px] lg:max-w-none" />
+        <div>
+          <WorkflowFilm />
+          <p className="mx-auto mt-4 max-w-[760px] text-center text-[15px] leading-relaxed text-ink-soft">
+            One night with Lazy Starter, drawn in code. Drag the bar to scrub
+            through the hours.
+          </p>
+        </div>
       </Reveal>
 
       <Reveal className="mx-auto mt-20 w-full max-w-[1104px]">

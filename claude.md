@@ -41,7 +41,7 @@ the site links to it with Liquid Glass GitHub buttons.
 - Navbar is transparent over every `data-dark-nav` ground (hero, footer) and
   during overscroll past either end; `html` is painted night for overscroll.
 - `components/home/ShortFilm.tsx`: the 45 second vertical short right under the How
-  it works heading, native controls, no autoplay, loads only on play.
+  it works heading, in one row with the workflow film on wide screens, native controls, no autoplay, loads only on play.
 - Never run `next build` while the dev server runs; they share `.next`.
 - Radii are 12, 16 and 24px; panels use `--radius-lg`. The global border color
   sits in `@layer base` so border color utilities work.
