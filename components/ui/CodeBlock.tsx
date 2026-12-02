@@ -47,7 +47,7 @@ export function CodeBlock({
 
   if (filename) {
     return (
-      <div className="mt-5 overflow-hidden rounded-[var(--radius-sm)] border border-line bg-panel">
+      <div className="mt-5 overflow-hidden rounded-[var(--radius-lg)] border border-line bg-panel">
         <div className="flex items-center justify-between gap-4 border-b border-line px-5 py-3">
           <span className="min-w-0 truncate text-[14px] text-ink-soft">
             {filename}
@@ -55,7 +55,7 @@ export function CodeBlock({
           {button}
         </div>
         <pre
-          className={`max-h-[420px] overflow-auto px-5 py-4 font-mono text-[13px] leading-relaxed text-ink ${
+          className={`scroll-soft max-h-[420px] overflow-auto px-5 py-4 font-mono text-[13px] leading-relaxed text-ink ${
             wrap ? "break-words whitespace-pre-wrap" : ""
           }`}
         >
@@ -66,7 +66,7 @@ export function CodeBlock({
   }
 
   return (
-    <div className="mt-5 flex items-center justify-between gap-4 rounded-[var(--radius-sm)] border border-line bg-panel px-5 py-4">
+    <div className="mt-5 flex items-center justify-between gap-4 rounded-[var(--radius-lg)] border border-line bg-panel px-5 py-4">
       <code className="min-w-0 overflow-x-auto whitespace-nowrap font-mono text-[15px] text-ink">
         {code}
       </code>

@@ -202,11 +202,11 @@ export function WorkflowFilm() {
           <span className="film-z film-z-3 block translate-x-7 text-[12px]">z</span>
         </div>
 
-        <div className="pointer-events-none absolute top-4 left-4 rounded-[6px] bg-black/40 px-3 py-1.5 font-mono text-[14px] backdrop-blur-sm sm:top-6 sm:left-6">
+        <div className="pointer-events-none absolute top-4 left-4 rounded-[10px] bg-black/40 px-3 py-1.5 font-mono text-[14px] backdrop-blur-sm sm:top-6 sm:left-6">
           <span ref={clockRef}>11:00 pm</span>
         </div>
 
-        <div className="pointer-events-none absolute top-4 right-4 rounded-[6px] bg-black/40 px-3 py-1.5 text-right backdrop-blur-sm sm:top-6 sm:right-6">
+        <div className="pointer-events-none absolute top-4 right-4 rounded-[10px] bg-black/40 px-3 py-1.5 text-right backdrop-blur-sm sm:top-6 sm:right-6">
           <p className="text-[11px] text-[#b0aea5] sm:text-[12px]">Claude time unlocked</p>
           <p className="font-mono text-[15px] sm:text-[17px]">
             <span ref={unlockedRef}>0 hours</span>
@@ -238,7 +238,7 @@ export function WorkflowFilm() {
           <p
             ref={noteRef}
             style={{ opacity: 0 }}
-            className="mx-auto mt-2 w-fit max-w-[560px] rounded-[6px] bg-black/45 px-3 py-1.5 text-[13px] text-balance text-[#e8e6dc] backdrop-blur-sm transition-opacity duration-700 motion-reduce:transition-none sm:text-[15px]"
+            className="mx-auto mt-2 w-fit max-w-[560px] rounded-[10px] bg-black/45 px-3 py-1.5 text-[13px] text-balance text-[#e8e6dc] backdrop-blur-sm transition-opacity duration-700 motion-reduce:transition-none sm:text-[15px]"
           >
             {timingNote.text}
           </p>

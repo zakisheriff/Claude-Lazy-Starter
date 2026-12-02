@@ -22,6 +22,7 @@ export function Hero() {
   return (
     <section
       data-hero
+      data-dark-nav
       className="relative flex min-h-[100svh] flex-col overflow-hidden bg-[#0a0807] text-on-night sm:min-h-[112svh]"
     >
       <picture>

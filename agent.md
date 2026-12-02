@@ -98,7 +98,30 @@ website. The source repository is public under MIT (`site.repo` in
 
 - Ivory `--paper` on `body`. The hero and the footer are dark. The navbar shows
   the name only (no logo) in the serif, matching the footer wordmark. It is
-  transparent over the hero and solid ivory (no blur) after it.
+  transparent with light text over any `data-dark-nav` ground (the hero and the
+  footer), and also past either end of the page during rubber band overscroll,
+  and solid ivory (no blur) over the paper in between. `html` is painted night
+  (`#0a0807`) so overscroll never flashes paper; `body` paints the paper.
+- Short film: `components/home/ShortFilm.tsx` shows the 45 second vertical
+  short (`public/lazy-starter-short.mp4`, 720p H.264 with faststart, about
+  4.6 MB, poster `lazy-starter-short-poster.jpg`) at the end of the
+  Introduction in a rounded phone shaped frame. Native controls, no autoplay
+  (it has sound), `preload="none"`. Its burned in captions are part of the clip.
+- Never run `next build` while the dev server is running: both write `.next`
+  and the dev server then fails with "Cannot find module". Stop it first, or
+  delete `.next` and restart it afterwards.
+- Curves: `--radius-sm` 12px, `--radius` 16px, `--radius-lg` 24px. Panels
+  (timeline card, comparison table, code blocks, film) use `--radius-lg`.
+  `.scroll-soft` gives scrolling panels a thin rounded scrollbar inset from the
+  corners.
+- The global `* { border-color: var(--line) }` lives in `@layer base`; left
+  unlayered it overrode every border color utility.
+- Comparison table: `border-separate` inside a rounded border, first column
+  headed "At a glance", the Lazy Starter column on clay wash with clay row lines.
+- Questions: `FaqItem` is a client accordion (button with aria-expanded). The
+  answer eases open with a 0fr to 1fr grid row transition, and the plus turns
+  into a minus as its upright bar rotates onto the crossbar. No circle around
+  the icon; no motion under reduced motion.
 - Tokens live in `app/globals.css`; `.prose-article` sets the serif reading
   column. Smooth anchor scrolling is plain CSS; there is no Lenis.
 

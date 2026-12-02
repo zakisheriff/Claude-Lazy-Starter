@@ -37,6 +37,14 @@ the site links to it with Liquid Glass GitHub buttons.
   build time and embeds it in the setup prompt.
 - `components/home/film`: `story.ts` (pure script in the film clock),
   `screen.ts` (laptop screen canvas), `WorkflowFilm.tsx` (scene and overlays).
+- `components/home/FaqItem.tsx`: smooth accordion row, plus rotates to minus.
+- Navbar is transparent over every `data-dark-nav` ground (hero, footer) and
+  during overscroll past either end; `html` is painted night for overscroll.
+- `components/home/ShortFilm.tsx`: the 45 second vertical short at the end of
+  the Introduction, native controls, no autoplay, loads only on play.
+- Never run `next build` while the dev server runs; they share `.next`.
+- Radii are 12, 16 and 24px; panels use `--radius-lg`. The global border color
+  sits in `@layer base` so border color utilities work.
 - `components/ui`: `Button`, `GitHubButton` ("Star on GitHub" glass link to the repo, optional
   icon only circle), `CodeBlock`, `WindowTimeline`.
 - GitHub buttons: navbar (icon only), hero (under the contents), mobile menu

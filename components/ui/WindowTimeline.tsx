@@ -72,7 +72,7 @@ export function WindowTimeline({
 
   return (
     <div className={cn("w-full", className)}>
-      <div className="relative h-14 w-full overflow-hidden rounded-[4px] border border-line bg-panel">
+      <div className="relative h-14 w-full overflow-hidden rounded-[10px] border border-line bg-panel">
         {resolved.map((s, i) => (
           <div
             key={i}

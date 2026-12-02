@@ -1,5 +1,6 @@
 import Reveal from "@/components/motion/Reveal";
 import { ArticleSection, Prose } from "./Article";
+import { ShortFilm } from "./ShortFilm";
 
 export function Introduction() {
   return (
@@ -22,8 +23,8 @@ export function Introduction() {
           <strong>The trick.</strong> Lazy Starter sends one short message, a
           plain Hi, soon after each window ends. The next window starts on its
           own in the middle of the night. By the time you wake, the clock has
-          run most of it down but you have not. You spend what is left, and the
-          moment it ends a brand new five hour window opens.
+          run most of it down but you have not. You spend what is left, and
+          within the hour after it ends a brand new five hour window opens.
         </p>
         <p>
           <strong>Official tools only.</strong> The message goes through{" "}
@@ -46,6 +47,8 @@ export function Introduction() {
           your own repository as an encrypted secret.
         </p>
       </Prose>
+
+      <ShortFilm />
     </ArticleSection>
   );
 }

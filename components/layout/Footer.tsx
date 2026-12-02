@@ -48,7 +48,7 @@ function FooterLink({ href, label }: { href: string; label: string }) {
 export function Footer() {
   const year = new Date().getFullYear();
   return (
-    <footer className="flex min-h-[100svh] flex-col bg-night text-on-night">
+    <footer data-dark-nav className="flex min-h-[100svh] flex-col bg-night text-on-night">
       <div className="mx-auto grid w-full max-w-[1400px] gap-12 px-6 pt-24 sm:grid-cols-3 lg:px-16 lg:pt-32">
         {columns.map((col) => (
           <nav key={col.title} aria-label={col.title}>

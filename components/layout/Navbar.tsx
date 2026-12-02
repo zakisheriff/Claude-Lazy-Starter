@@ -10,9 +10,9 @@ import { GitHubButton } from "@/components/ui/GitHubButton";
 import { MobileMenu } from "./MobileMenu";
 
 /**
- * Top navigation. Over the dark hero on the home page it is transparent with
- * light text; once the page scrolls past the hero it settles onto the ivory
- * paper with dark text. Other pages always use the light treatment.
+ * Top navigation. Over a dark ground marked data-dark-nav (the hero and the
+ * footer) it is transparent with light text; over the ivory paper in between
+ * it is solid with dark text.
  */
 export function Navbar() {
   const pathname = usePathname();
@@ -21,12 +21,17 @@ export function Navbar() {
 
   useEffect(() => {
     const update = () => {
-      const hero = document.querySelector<HTMLElement>("[data-hero]");
-      if (!hero) {
-        setOverHero(false);
-        return;
-      }
-      setOverHero(window.scrollY < hero.offsetHeight - 68);
+      // Dark grounds (the hero and the footer) carry data-dark-nav. The bar
+      // turns transparent whenever one sits under it.
+      const zones = document.querySelectorAll<HTMLElement>("[data-dark-nav]");
+      // Rubber band overscroll past either end shows the dark grounds there.
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      let over = zones.length > 0 && (window.scrollY <= 0 || window.scrollY >= max - 1);
+      zones.forEach((zone) => {
+        const r = zone.getBoundingClientRect();
+        if (r.top <= 34 && r.bottom >= 34) over = true;
+      });
+      setOverHero(over);
     };
     update();
     window.addEventListener("scroll", update, { passive: true });
@@ -47,7 +52,7 @@ export function Navbar() {
     <>
       <header
         className={cn(
-          "fixed inset-x-0 top-0 z-50 transition-colors duration-300",
+          "fixed inset-x-0 top-0 z-50 transition-colors duration-150 motion-reduce:transition-none",
           dark
             ? "bg-transparent text-on-night"
             : "border-b border-line bg-paper text-ink",

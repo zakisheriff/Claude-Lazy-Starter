@@ -47,7 +47,7 @@ const night = [
   },
 ] as const;
 
-const cell = "border border-line-strong px-4 py-4 align-top md:px-5";
+const cell = "px-4 py-4 align-top md:px-5";
 
 export function HowItWorks() {
   return (
@@ -71,7 +71,7 @@ export function HowItWorks() {
 
       <Reveal className="mx-auto mt-20 w-full max-w-[1104px]">
         <figure>
-          <div className="grid border border-line-strong md:grid-cols-2">
+          <div className="grid overflow-hidden rounded-[var(--radius-lg)] border border-line md:grid-cols-2">
             <div className="p-6 md:p-8">
               <p className="text-[16px] font-medium text-ink">On your own</p>
               <p className="mt-1 text-[15px] text-ink-soft">
@@ -90,7 +90,7 @@ export function HowItWorks() {
                 ]}
               />
             </div>
-            <div className="border-t border-line-strong bg-clay-wash/45 p-6 md:border-t-0 md:border-l md:p-8">
+            <div className="border-t border-line bg-clay-wash/45 p-6 md:border-t-0 md:border-l md:p-8">
               <p className="text-[16px] font-medium text-ink">
                 With Lazy Starter
               </p>
@@ -128,37 +128,42 @@ export function HowItWorks() {
       </Reveal>
 
       <Reveal className="mx-auto mt-20 w-full max-w-[1104px] overflow-x-auto">
-        <table className="w-full min-w-[640px] border-collapse text-left text-[15px]">
+        <table className="w-full min-w-[640px] border-separate border-spacing-0 overflow-hidden rounded-[var(--radius-lg)] border border-line text-left text-[15px]">
           <thead>
             <tr>
-              <th className={`${cell} w-[34%]`} />
-              <th className={`${cell} font-medium text-ink`}>On your own</th>
+              <th className={`${cell} w-[34%] border-b border-line font-medium text-ink`}>
+                At a glance
+              </th>
+              <th className={`${cell} border-b border-l border-line font-medium text-ink`}>
+                On your own
+              </th>
               <th
-                className={`${cell} bg-clay-wash font-medium text-ink shadow-[inset_2px_0_0_var(--clay),inset_-2px_0_0_var(--clay),inset_0_2px_0_var(--clay)]`}
+                className={`${cell} border-b border-l border-clay/85 bg-clay-wash font-medium text-ink`}
               >
                 With Lazy Starter
               </th>
             </tr>
           </thead>
           <tbody>
-            {comparison.map((row, i) => (
-              <tr key={row.label}>
-                <td className={cell}>
-                  <p className="font-medium text-ink">{row.label}</p>
-                  <p className="mt-1 text-ink-soft">{row.note}</p>
-                </td>
-                <td className={`${cell} text-ink`}>{row.without}</td>
-                <td
-                  className={`${cell} bg-clay-wash font-medium text-ink ${
-                    i === comparison.length - 1
-                      ? "shadow-[inset_2px_0_0_var(--clay),inset_-2px_0_0_var(--clay),inset_0_-2px_0_var(--clay)]"
-                      : "shadow-[inset_2px_0_0_var(--clay),inset_-2px_0_0_var(--clay)]"
-                  }`}
-                >
-                  {row.with}
-                </td>
-              </tr>
-            ))}
+            {comparison.map((row, i) => {
+              const last = i === comparison.length - 1;
+              return (
+                <tr key={row.label}>
+                  <td className={`${cell} ${last ? "" : "border-b"} border-line`}>
+                    <p className="font-medium text-ink">{row.label}</p>
+                    <p className="mt-1 text-ink-soft">{row.note}</p>
+                  </td>
+                  <td className={`${cell} ${last ? "" : "border-b"} border-l border-line text-ink`}>
+                    {row.without}
+                  </td>
+                  <td
+                    className={`${cell} ${last ? "" : "border-b"} border-l border-clay/85 bg-clay-wash font-medium text-ink`}
+                  >
+                    {row.with}
+                  </td>
+                </tr>
+              );
+            })}
           </tbody>
         </table>
       </Reveal>
